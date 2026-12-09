@@ -1,5 +1,6 @@
 package com.margelo.nitro.carrotquest
 
+import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.Promise
@@ -24,6 +25,7 @@ import org.json.JSONObject
  * of which 3.x removed.
  */
 @DoNotStrip
+@Keep
 class CarrotQuest : HybridCarrotQuestSpec() {
 
   // MARK: - Lifecycle
