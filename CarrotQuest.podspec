@@ -22,11 +22,11 @@ Pod::Spec.new do |s|
   s.dependency 'React-jsi'
   s.dependency 'React-callinvoker'
 
-  # 3.4+ is required: the log sink and diagnostics API the bridge uses
-  # (`setLogSink`, `getDiagnostics`) first shipped there. The public API used
-  # here was verified against 3.4.0; CarrotquestSDK is a closed-source vendor
-  # pod, so pin it yourself in your app's Podfile if you need a specific build.
-  s.dependency 'CarrotquestSDK', '~> 3.4'
+  # 3.6+: current SDK line (tickets, replies, voice messages). The bridge needs
+  # 3.4+ for the log sink and diagnostics API (`setLogSink`, `getDiagnostics`).
+  # Verified against 3.6.0; CarrotquestSDK is a closed-source vendor pod, so pin
+  # it yourself in your app's Podfile if you need a specific build.
+  s.dependency 'CarrotquestSDK', '~> 3.6'
 
   load 'nitrogen/generated/ios/CarrotQuest+autolinking.rb'
   add_nitrogen_files(s)

@@ -3,7 +3,7 @@
   "ios": {
     "pod": "CarrotquestSDK",
     "verifiedVersion": "3.6.0",
-    "podspecConstraint": "~> 3.4",
+    "podspecConstraint": "~> 3.6",
     "requiredSymbols": [
       "func setup(withApiKey key: Swift.String, useEuServer: Swift.Bool",
       "func auth(withUserId userId: Swift.String, withUserAuthKey key: Swift.String",

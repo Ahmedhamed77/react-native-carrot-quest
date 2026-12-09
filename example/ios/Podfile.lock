@@ -1,6 +1,6 @@
 PODS:
-  - CarrotQuest (0.5.0):
-    - CarrotquestSDK (~> 3.4)
+  - CarrotQuest (0.6.0):
+    - CarrotquestSDK (~> 3.6)
     - hermes-engine
     - NitroModules
     - RCTRequired
@@ -2034,7 +2034,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  CarrotQuest: 3f1b7ccc43c30393314492758adce15a4a4075f5
+  CarrotQuest: e33bc03242a22c2f0eaa68ff3c1ca13fa6e85624
   CarrotquestSDK: 7a2a8381b07f1a7d1b0ef7cc16e5e6aa3c17a291
   FBLazyVector: c00c20551d40126351a6783c47ce75f5b374851b
   hermes-engine: ad9a38d5c57078754f408bbca2c344f43b6c897b

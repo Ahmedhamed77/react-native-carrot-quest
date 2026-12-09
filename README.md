@@ -31,7 +31,7 @@ does not reimplement them:
 
 | Platform | Carrot SDK | Version |
 |---|---|---|
-| iOS | [`CarrotquestSDK`](https://github.com/carrotquest/ios-sdk) (CocoaPods) | `~> 3.4`, verified against **3.6.0** |
+| iOS | [`CarrotquestSDK`](https://github.com/carrotquest/ios-sdk) (CocoaPods) | `~> 3.6`, verified against **3.6.0** |
 | Android | [`io.carrotquest:android-sdk`](https://github.com/carrotquest/android-sdk) (Maven) | **3.6.0** |
 
 - Swift and Kotlin implementations, no Objective-C bridging layer
@@ -454,7 +454,7 @@ verified against:
 
 | Platform | SDK | Source | Pinned | Verified against |
 |---|---|---|---|---|
-| iOS | `CarrotquestSDK` | [carrotquest/ios-sdk](https://github.com/carrotquest/ios-sdk) · [CocoaPods](https://cocoapods.org/pods/CarrotquestSDK) | `~> 3.4` | 3.6.0 |
+| iOS | `CarrotquestSDK` | [carrotquest/ios-sdk](https://github.com/carrotquest/ios-sdk) · [CocoaPods](https://cocoapods.org/pods/CarrotquestSDK) | `~> 3.6` | 3.6.0 |
 | Android | `io.carrotquest:android-sdk` | [carrotquest/android-sdk](https://github.com/carrotquest/android-sdk) | `3.6.0-commonRelease` | 3.6.0 |
 
 Check what you actually have at runtime with `getSdkVersion()`, which returns the
@@ -468,11 +468,10 @@ native SDK's own version string.
 | 0.2.x – 0.4.x | `~> 3.4` (verified 3.4.0) | 3.4.2 |
 | 0.1.0 | `~> 3.1` (verified 3.2.1) | 3.1.0 |
 
-The next release moves both SDKs to 3.6.0.
+The next release moves both SDKs to 3.6.0 (iOS floor raised to `~> 3.6`).
 
 Upgrading an existing iOS app: run `pod update CarrotquestSDK` — a Podfile.lock
-pinned to 3.1–3.3 will not move on its own, and 3.4+ is required for the log and
-diagnostics APIs.
+pinned below 3.6 will not move on its own, and the package now requires 3.6+.
 
 Carrot publishes one Android artifact per region flavour — `commonRelease` or
 `usRelease`. Override from your app's `android/build.gradle`:
