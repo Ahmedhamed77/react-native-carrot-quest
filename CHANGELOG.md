@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.0](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.5.0...v0.6.0) (2026-12-09)
+
+### Features
+
+* bump Carrot SDKs to 3.6.0 ([733bc78](https://github.com/Ahmedhamed77/react-native-carrot-quest/commit/733bc78f469ef1def48a756f229cd66a3a949af4))
+
 ## [0.5.0](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.4.0...v0.5.0) (2026-11-10)
 
 ### Features
