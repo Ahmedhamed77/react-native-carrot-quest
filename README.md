@@ -26,6 +26,14 @@ await openChat();
 > vendor's iOS and Android SDKs. Versions are pinned deliberately — see
 > [SDK versions](#sdk-versions).
 
+**Built on the official Carrot quest native SDKs** — this package wraps them, it
+does not reimplement them:
+
+| Platform | Carrot SDK | Version |
+|---|---|---|
+| iOS | [`CarrotquestSDK`](https://github.com/carrotquest/ios-sdk) (CocoaPods) | `~> 3.4`, verified against **3.6.0** |
+| Android | [`io.carrotquest:android-sdk`](https://github.com/carrotquest/android-sdk) (Maven) | **3.6.0** |
+
 - Swift and Kotlin implementations, no Objective-C bridging layer
 - Fully typed across the JS/native boundary — the spec is the single source of truth
 - `setup()` resolves only when the SDK reports success, so auth can never race init
@@ -302,6 +310,16 @@ Payload arguments accept either a decoded object or a raw JSON string.
 **Android also needs** a `POST_NOTIFICATIONS` permission request on API 33+, and
 optionally `notificationIconResourceName` in the setup options.
 
+### Voice messages and attachments
+
+Recent Carrot SDKs let users send voice messages and files when your messenger
+settings enable them:
+
+- **iOS** (3.6+) needs `NSMicrophoneUsageDescription` in your `Info.plist`.
+  Without it the record button does nothing.
+- **Android** merges `RECORD_AUDIO` into your manifest, but you must request it at
+  runtime (`PermissionsAndroid`) before the user can record.
+
 ### Deep links
 
 ```ts
@@ -408,8 +426,8 @@ you need it.
 | `isServiceMode` | iOS | Run without UI, inside an extension process |
 | `parentActivityClassName` | Android | Activity the chat returns to on close |
 | `notificationIconResourceName` | Android | Drawable *name* for push notifications |
-| `logLevel` | Android | `none`, `error`, `warn`, `info`, `debugging`, `verbose` |
-| `logIncludeSensitive` | Android | Allow tokens/user ids into SDK logs |
+| `logLevel` | both | `none`, `error`, `warn`, `info`, `debugging`, `verbose` |
+| `logIncludeSensitive` | both | Allow tokens/user ids into SDK logs |
 
 > **`useEuServer` on Android is inferred, not documented.** The SDK is obfuscated;
 > the flag maps to the four-argument `setup(context, key, boolean, callback)`
@@ -431,10 +449,26 @@ Only set it if you need to pin the chat to one language.
 
 ## SDK versions
 
-| Platform | Pinned |
-|---|---|
-| iOS | `CarrotquestSDK ~> 3.4` (verified against 3.4.0) |
-| Android | `io.carrotquest:android-sdk:3.5.1-commonRelease` |
+The Carrot SDKs this package wraps, and the exact versions it is built and
+verified against:
+
+| Platform | SDK | Source | Pinned | Verified against |
+|---|---|---|---|---|
+| iOS | `CarrotquestSDK` | [carrotquest/ios-sdk](https://github.com/carrotquest/ios-sdk) · [CocoaPods](https://cocoapods.org/pods/CarrotquestSDK) | `~> 3.4` | 3.6.0 |
+| Android | `io.carrotquest:android-sdk` | [carrotquest/android-sdk](https://github.com/carrotquest/android-sdk) | `3.6.0-commonRelease` | 3.6.0 |
+
+Check what you actually have at runtime with `getSdkVersion()`, which returns the
+native SDK's own version string.
+
+### Which package version ships which SDK
+
+| `react-native-carrot-quest` | iOS `CarrotquestSDK` | Android `android-sdk` |
+|---|---|---|
+| 0.5.x | `~> 3.4` (verified 3.5.0) | 3.5.1 |
+| 0.2.x – 0.4.x | `~> 3.4` (verified 3.4.0) | 3.4.2 |
+| 0.1.0 | `~> 3.1` (verified 3.2.1) | 3.1.0 |
+
+The next release moves both SDKs to 3.6.0.
 
 Upgrading an existing iOS app: run `pod update CarrotquestSDK` — a Podfile.lock
 pinned to 3.1–3.3 will not move on its own, and 3.4+ is required for the log and
@@ -444,7 +478,7 @@ Carrot publishes one Android artifact per region flavour — `commonRelease` or
 `usRelease`. Override from your app's `android/build.gradle`:
 
 ```gradle
-ext { carrotSdkVersion = "3.5.1-usRelease" }
+ext { carrotSdkVersion = "3.6.0-usRelease" }
 ```
 
 **Android 2.x is not supported.** It exposes a callback-free `setup()` that
