@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.0](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.6.0...v0.7.0) (2026-12-09)
+
+### Features
+
+* require Carrot iOS SDK 3.6 or newer ([7ef84ac](https://github.com/Ahmedhamed77/react-native-carrot-quest/commit/7ef84ac22a0b228ad3ad5f76eeb3f88ea8decff6))
+
 ## [0.6.0](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.5.0...v0.6.0) (2026-12-09)
 
 ### Features
