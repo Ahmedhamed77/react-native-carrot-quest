@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.1](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.7.0...v0.7.1) (2026-12-09)
+
+### Bug Fixes
+
+* **android:** keep CarrotQuest constructor from R8 ([f11fb7e](https://github.com/Ahmedhamed77/react-native-carrot-quest/commit/f11fb7ea61c75df332b64d5197f56617e730c3e9))
+
 ## [0.7.0](https://github.com/Ahmedhamed77/react-native-carrot-quest/compare/v0.6.0...v0.7.0) (2026-12-09)
 
 ### Features
